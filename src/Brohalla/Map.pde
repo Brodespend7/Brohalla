@@ -4,7 +4,7 @@ class Map {
 //Member variables
 int x,y,w,h;
 color c1;
-PImage p1;
+PImage bgImage;
 
 //Constructor
 Map() {
@@ -13,13 +13,13 @@ y = 50;
 w = 50;
 h = 50;
 c1 = color(244,55,77);
-p1 = loadImage("https://github.com/Brodespend7/ProgrammingTeam2/blob/main/Images/Map.png?raw=true");
+bgImage = loadImage("Map.png");
 
 }
 //Member Methods
 void display () {
 // to do :add image and remove rect
-//image(p1,x,y);
+image(bgImage,x,y);
 fill(c1);
 rect(x,y,w,h);
 
