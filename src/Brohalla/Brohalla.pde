@@ -10,16 +10,19 @@ float bounce = -0.75; // Energy retained after floor collision (75%)
 float radius = 25;
 boolean ground = false;
 boolean jump = false;
+PImage bgImage;
 
 void setup() {
   size(displayWidth,displayHeight);
+  bgImage = loadImage("Map.png");
+  bgImage.resize(width,height); // we can change to differnt size also
   frameRate (100);
   p1 = new Player();
   p2 = new Player();
 }
 
 void draw() {
-  background(127);
+  background(bgImage);
   p1.display();
   p2.display();
   // gravity vertical
