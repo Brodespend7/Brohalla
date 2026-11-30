@@ -16,9 +16,6 @@ void draw() {
   p2.display();  
 }
 
-  
-
-
 void keyPressed() {
 if (key == 'W' ||key == 'w') {
     p1.move('W');
