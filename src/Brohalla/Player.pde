@@ -15,7 +15,7 @@ Player() {
   h = 50;
   health = 100;
   c1 = color(244,55,77);
-  p1 = loadImage("");
+  p1 = loadImage("playerone.pgn");
   p2 = loadImage("");
   }  
 
