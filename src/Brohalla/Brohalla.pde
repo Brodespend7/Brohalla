@@ -15,8 +15,7 @@ void setup() {
 
 void draw() {
   background(bgImage);
-  p1.display();
-  p2.display();
+  
   textSize(20);
 //Roman Worked on the background and screen
   switch (screen) {
@@ -34,6 +33,8 @@ void drawStart() {
 }
 // Ty Burbidge Worked on Score Panel
 void drawPlay() {
+  p1.display();
+  p2.display();
   background(bgImage);
   int elapsed = millis() - playStartedAt;
   int secondsLeft = max(0, ceil((50000 - elapsed) / 1000.0f));
