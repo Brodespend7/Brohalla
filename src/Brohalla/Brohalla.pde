@@ -27,6 +27,7 @@ void draw() {
       drawPlay();
       break;
     case 'g':
+      drawWin();
   }
 }
 void drawStart() {
