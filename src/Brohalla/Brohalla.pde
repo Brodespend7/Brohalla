@@ -1,9 +1,12 @@
 // Ty Burbidge
 Player p1,p2;
 PImage bgImage;
+char screen = 's';  // start, play, game over, win
+int score = 0;
+int playStartedAt;
 
 void setup() {
-  size(displayWidth,displayHeight);
+  size(1000,1000);
   bgImage = loadImage("Map.png");
   bgImage.resize(width,height); // we can change to differnt size also
   p1 = new Player();
@@ -13,10 +16,50 @@ void setup() {
 void draw() {
   background(bgImage);
   p1.display();
-  p2.display();  
+  p2.display(); 
+  textSize(20);
+
+  switch (screen) {
+    case 's':
+      drawStart();
+      break;
+    case 'p':
+      drawPlay();
+      break;
+    case 'g':
+  }
+}
+void drawStart() {
+  text("Press SPACE to start", 30, 50);
+}
+
+void drawPlay() {
+  text("Playing", 30, 50);
+  drawScorePanel();
+  int elapsed = millis() - playStartedAt;
+  int secondsLeft = max(0, ceil((5000 - elapsed) / 1000.0f));
+
+  drawScorePanel();
+  text("Time left: " + secondsLeft, 30, 120);
+
+  if (elapsed >= 5000) {
+    screen = 'g';
+  }
+}
+
+void drawScorePanel() {
+  text("Score: " + score, 30, 85);
+}
+
+void drawWin() {
+  text("You win! Final score: " + score, 30, 50);
 }
 
 void keyPressed() {
+if (screen == 's' && key == ' ') {
+    score = 0;
+    screen = 'p';
+  }
 if (key == 'W' ||key == 'w') {
     p1.move('W');
   }else if (key == 'S' ||key == 's') {
@@ -26,6 +69,5 @@ if (key == 'W' ||key == 'w') {
   }else if (key == 'D' ||key == 'd') {
     p1.move('D');
   }
-}
 }
 // TODO: ad a pause/start key
