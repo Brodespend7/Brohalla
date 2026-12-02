@@ -24,13 +24,13 @@ Player() {
   void display() {}
   void move(char dir) {
 if (dir == 'w' || dir == 'W') {
-y = -10y;
+y = -10 y;
 } else if (dir == 's' || dir == 'S') {
-y = +10y;
+y = +10 y;
 } else if (dir == 'a' || dir == 'A') {
-x = -10x;
+x = -10 x;
 } else if (dir == 'd' || dir == 'D') {
-x = +10x;
+x = +10 x;
 }
   }
   void jump() {}
