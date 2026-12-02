@@ -30,7 +30,7 @@ void draw() {
   }
 }
 void drawStart() {
-  text("Press b to start", 30, 50);
+  text("Welcom to Brohalla Press b to start", 30, 50);
 }
 
 void drawPlay() {
