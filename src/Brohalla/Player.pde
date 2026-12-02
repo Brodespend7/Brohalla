@@ -2,12 +2,12 @@
 
 class Player {
   // Member Variable
-  int x,y,w,h,health;
+  int w,h,health;
   color c1;
   PImage p1;
   PImage p2;
-  int x = 100, y = 200
-  int x2 = 300, y2 = 200
+  int x = 100, y = 200;
+  int x2 = 300, y2 = 200;
 
   // Constructor
 Player() {
@@ -23,13 +23,11 @@ Player() {
 
   // Member Methods
   
-  void display() {}
-  void move(char dir, int code) {
-for (Mover mover : mover) {
-PVector gravity = new PVector(0, 0.1*mover.mass);
+  void display() {
+    image(p1, x, y);
+  }
+  void move(char dir) {
 
-mover.applyForce(gravity);
-}
 if (dir == 'w' || dir == 'W') {
 y -= 10;
 } else if (dir == 's' || dir == 'S') {
@@ -40,18 +38,18 @@ x -= 10;
 x += 10;
 }
 
-if (dir == CODED) {
-if (cdoe == UP) {
-y2 -= 10;
-} else if (CODE == DOWN) {
-y2 += 10;
-} else if (CODE == RIGHT) {
-x2 += 10;
-} else if (CODE == LEFT) {
-x2 -= 10;
-}
+//if (dir == CODED) {
+//if (cdoe == UP) {
+//y2 -= 10;
+//} else if (CODE == DOWN) {
+//y2 += 10;
+//} else if (CODE == RIGHT) {
+//x2 += 10;
+//} else if (CODE == LEFT) {
+//x2 -= 10;
+//}
     }
-  }
+  
   void fire() {}
 
 }
