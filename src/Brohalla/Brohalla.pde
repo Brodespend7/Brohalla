@@ -1,5 +1,5 @@
 // Ty Burbidge
-Player p1,p2;
+Player p1, p2;
 PImage bgImage;
 char screen = 's';  // start, play, game over, win
 int score = 0;
@@ -16,18 +16,17 @@ void setup() {
 void draw() {
   background(bgImage);
   p1.display();
-  p2.display(); 
+  p2.display();
   textSize(20);
 
   switch (screen) {
-    case 's':
-      drawStart();
-      break;
-    case 'p':
-      drawPlay();
-      break;
-    case 'g':
-      drawWin();
+  case 's':
+    drawStart();
+    break;
+  case 'p':
+    drawPlay();
+    break;
+  case 'g':
   }
 }
 void drawStart() {
@@ -35,21 +34,21 @@ void drawStart() {
 }
 
 void drawPlay() {
-  text("Playing", 30, 50);
-  drawScorePanel();
+  background(bgImage);
   int elapsed = millis() - playStartedAt;
-  int secondsLeft = max(0, ceil((5000 - elapsed) / 1000.0f));
+  int secondsLeft = max(0, ceil((50000 - elapsed) / 1000.0f));
 
   drawScorePanel();
   text("Time left: " + secondsLeft, 30, 120);
 
-  if (elapsed >= 5000) {
+  if (elapsed >= 50000) {
     screen = 'g';
   }
 }
 
 void drawScorePanel() {
   text("Score: " + score, 30, 85);
+  text("Score: " + score, 920, 85);
 }
 
 void drawWin() {
@@ -57,17 +56,17 @@ void drawWin() {
 }
 
 void keyPressed() {
-if (screen == 's' && key == 'b') {
+  if (screen == 's' && key == 'b') {
     score = 0;
     screen = 'p';
   }
-if (key == 'W' ||key == 'w') {
+  if (key == 'W' ||key == 'w') {
     p1.move('W');
-  }else if (key == 'S' ||key == 's') {
+  } else if (key == 'S' ||key == 's') {
     p1.move('S');
-  }else if (key == 'A' ||key == 'a') {
-    p1.move('A'); 
-  }else if (key == 'D' ||key == 'd') {
+  } else if (key == 'A' ||key == 'a') {
+    p1.move('A');
+  } else if (key == 'D' ||key == 'd') {
     p1.move('D');
   }
 }
