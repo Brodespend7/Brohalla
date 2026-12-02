@@ -25,7 +25,9 @@ void draw() {
   case 'p':
     drawPlay();
     break;
-  case 'g':
+  case 'w':
+    drawWin();
+    break;
   }
 }
 void drawStart() {
@@ -44,7 +46,7 @@ void drawPlay() {
   text("Time left: " + secondsLeft, 30, 120);
 
   if (elapsed >= 50000) {
-    screen = 'g';
+    screen = 'w';
   }
 }
 
