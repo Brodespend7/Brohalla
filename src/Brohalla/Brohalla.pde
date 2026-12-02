@@ -30,7 +30,7 @@ void draw() {
   }
 }
 void drawStart() {
-  text("Press SPACE to start", 30, 50);
+  text("Press b to start", 30, 50);
 }
 
 void drawPlay() {
@@ -56,7 +56,7 @@ void drawWin() {
 }
 
 void keyPressed() {
-if (screen == 's' && key == ' ') {
+if (screen == 's' && key == 'b') {
     score = 0;
     screen = 'p';
   }
