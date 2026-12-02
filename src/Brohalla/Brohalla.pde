@@ -18,7 +18,7 @@ void draw() {
   p1.display();
   p2.display();
   textSize(20);
-
+//Roman Worked on the background and screen
   switch (screen) {
   case 's':
     drawStart();
@@ -32,7 +32,7 @@ void draw() {
 void drawStart() {
   text("Welcom to Brohalla Press b to start", 30, 50);
 }
-
+// Ty Burbidge Worked on Score Panel
 void drawPlay() {
   background(bgImage);
   int elapsed = millis() - playStartedAt;
@@ -54,7 +54,7 @@ void drawScorePanel() {
 void drawWin() {
   text("You win! Final score: " + score, 30, 50);
 }
-
+//Draycen worked on Key press for start screen
 void keyPressed() {
   if (screen == 's' && key == 'b') {
     score = 0;
