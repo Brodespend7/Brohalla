@@ -6,18 +6,18 @@ int score = 0;
 int playStartedAt;
 
 void setup() {
-  size(1000,1000);
-  bgImage = loadImage("Map.png");
-  bgImage.resize(width,height); // we can change to differnt size also
+  size(1000, 1000);
+  //bgImage = loadImage("Map.png");
+  //bgImage.resize(width,height); // we can change to differnt size also
   p1 = new Player();
   p2 = new Player();
 }
 
 void draw() {
-  background(bgImage);
-  
+  //background(bgImage);
+
   textSize(20);
-//Roman Worked on the background and screen
+  //Roman Worked on the background and screen
   switch (screen) {
   case 's':
     drawStart();
@@ -33,9 +33,10 @@ void drawStart() {
 }
 // Ty Burbidge Worked on Score Panel
 void drawPlay() {
+  background(200);
   p1.display();
   p2.display();
-  background(bgImage);
+  //background(bgImage);
   int elapsed = millis() - playStartedAt;
   int secondsLeft = max(0, ceil((50000 - elapsed) / 1000.0f));
 
