@@ -25,6 +25,11 @@ Player() {
   
   void display() {}
   void move(char dir, int code) {
+for (Mover mover : mover) {
+PVector gravity = new PVector(0, 0.1*mover.mass);
+
+mover.applyForce(gravity);
+}
 if (dir == 'w' || dir == 'W') {
 y -= 10;
 } else if (dir == 's' || dir == 'S') {
