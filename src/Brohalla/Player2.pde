@@ -32,12 +32,6 @@ y -= 10
 }; if (keyPress && (keyPress == UP)) {
 y += 10
 };
-
-
-
-
-
-
 }
 
 
