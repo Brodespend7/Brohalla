@@ -26,7 +26,15 @@ Player() {
     image(p1, x, y);
   }
   void move(char dir) {
-if (Keypress && (Key == RIGHT))
+if (keyPress && (keyCode == RIGHT)) {
+x -= 10
+}; if (keyPress && (keyCode == LEFT)) {
+x += 10
+}; if (keyPress && (keyPress == DOWN)) {
+y -= 10
+}; if (keyPress && (keyPress == UP)) {
+y += 10
+};
 
 
 
