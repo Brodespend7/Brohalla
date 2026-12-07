@@ -7,7 +7,6 @@ class Player {
   PImage p1;
   PImage p2;
   int x = 100, y = 200;
-  int x2 = 300, y2 = 200;
 
   // Constructor
 Player() {
@@ -38,16 +37,6 @@ x -= 10;
 x += 10;
 }
 
-//if (dir == CODED) {
-//if (cdoe == UP) {
-//y2 -= 10;
-//} else if (CODE == DOWN) {
-//y2 += 10;
-//} else if (CODE == RIGHT) {
-//x2 += 10;
-//} else if (CODE == LEFT) {
-//x2 -= 10;
-//}
     }
   
   void fire() {}
