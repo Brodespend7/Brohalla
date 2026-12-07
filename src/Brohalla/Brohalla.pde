@@ -1,5 +1,6 @@
 // Ty Burbidge
-Player p1, p2;
+Player p1;
+Player2;
 PImage bgImage;
 char screen = 's';  // start, play, game over, win
 int score = 0;
