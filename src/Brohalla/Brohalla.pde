@@ -1,10 +1,10 @@
 // Ty Burbidge
-Player p1;
-Player2 p2;
+Player p1,p2;
 PImage bgImage;
 char screen = 's';  // start, play, game over, win
 int score = 0;
 int playStartedAt;
+Timer objDist;
 
 void setup() {
   size(1000, 1000);
@@ -12,6 +12,8 @@ void setup() {
   //bgImage.resize(width,height); // we can change to differnt size also
   p1 = new Player();
   p2 = new Player();
+  objDist = new Timer(2000);
+  objDist.start();
 }
 
 void draw() {
@@ -32,10 +34,17 @@ void draw() {
   }
 }
 void drawStart() {
-  text("Welcom to Brohalla Press b to start", 30, 50);
+  textSize(50);
+  text("Welcom to Brohalla Press b to start", 30, 400);
 }
 // Ty Burbidge Worked on Score Panel
 void drawPlay() {
+  
+  if(objDist.isFinished()) {
+    // add object
+    // restart timer
+    objDist.start();
+  }
   background(200);
   p1.display();
   p2.display();
@@ -57,6 +66,7 @@ void drawScorePanel() {
 }
 
 void drawWin() {
+  
   text("You win! Final score: " + score, 30, 50);
 }
 //Draycen worked on Key press for start screen
