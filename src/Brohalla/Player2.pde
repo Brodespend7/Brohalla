@@ -5,7 +5,6 @@ class Player2 {
   int w,h,health;
   color c1;
   PImage p1;
-  PImage p2;
 
   // Constructor
 Player() {
@@ -16,7 +15,6 @@ Player() {
   health = 100;
   c1 = color(244,55,77);
   p1 = loadImage("playerone.png");
-  p2 = loadImage("playertwo.png");
   }  
 
   // Member Methods
