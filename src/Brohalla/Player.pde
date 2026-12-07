@@ -6,7 +6,6 @@ class Player {
   color c1;
   PImage p1;
   PImage p2;
-  int x = 100, y = 200;
 
   // Constructor
 Player() {
