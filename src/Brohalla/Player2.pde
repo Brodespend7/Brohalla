@@ -5,7 +5,11 @@ class Player2 {
   int w,h,health;
   color c1;
   PImage p2;
+  boolean collision(float x1, float y1, float r1,
+                  float x2, float y2, float r2) {
 
+  return dist(x1, y1, x2, y2) < r1 + r2;
+                  }
   // Constructor
 Player() {
   x = 50;
@@ -22,21 +26,19 @@ Player() {
   void display() {
     image(p1, x, y);
   }
-  void move(char dir) {
-if (keyPress && (keyCode == RIGHT)) {
-x -= 10
-}; if (keyPress && (keyCode == LEFT)) {
-x += 10
-}; if (keyPress && (keyPress == DOWN)) {
-y -= 10
-}; if (keyPress && (keyPress == UP)) {
-y += 10
-};
+  void keyPressed() {
+if (keyPressed && (keyCode == RIGHT)) {
+x -= 10;
+} if (keyPressed && (keyCode == LEFT)) {
+x += 10;
+} if (keyPressed && (keyCode == DOWN)) {
+y -= 10;
+} if (keyPressed && (keyCode == UP)) {
+y += 10;
+}
 }
 
 
     }
   
   void fire() {}
-
-}
