@@ -69,8 +69,10 @@ void drawPlay() {
 }
 
 void drawScorePanel() {
-  text("Score: " + score, 30, 85);
-  text("Score: " + score, 920, 85);
+
+  text("P1 Score: " + score, 30, 85);
+  text("Level: " + level, 200, 30);
+  text("P2 Score: " + score, 920, 85);
 }
 
 void drawWin() {
