@@ -18,7 +18,7 @@ int totalItems = 15;
 
 ArrayList<Item> items = new ArrayList<Item>();
 
-void createCoins() {
+void createItems() {
   items.clear();
 
   for (int i = 0; i < 10; i++) {
