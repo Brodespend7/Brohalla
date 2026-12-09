@@ -5,11 +5,12 @@ class Player {
   int w,h,health;
   color c1;
   PImage p1;
- int x = 100, y = 300;
- boolean collision(float x1, float y1, float r1,
+  int x = 100, y = 300;
+  boolean collision(float x1, float y1, float r1,
                   float x2, float y2, float r2) {
 
   return dist(x1, y1, x2, y2) < r1 + r2;
+                  }
   // Constructor
 Player() {
   x = 50;
@@ -41,5 +42,3 @@ x += 10;
     }
   
   void fire() {}
-
-}
