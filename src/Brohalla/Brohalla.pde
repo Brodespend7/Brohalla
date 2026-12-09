@@ -44,7 +44,10 @@ void drawStart() {
 }
 // Ty Burbidge Worked on Score Panel
 void drawPlay() {
-  
+  distributeWepons();
+  displayWepons();
+  drawScorePanel();
+  checkGameState();
   if(objDist.isFinished()) {
     // add object
     // restart timer
