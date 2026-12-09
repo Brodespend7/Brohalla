@@ -1,9 +1,8 @@
-
 class Weapons {
   float x, y;
   float radius = 12;
 
-  Weapon(float x, float y) {
+  Weapons(float x, float y) {
     this.x = x;
     this.y = y;
   }
@@ -16,19 +15,19 @@ class Weapons {
 PImage wpImg;
 int totalWeapons = 15;
 
-ArrayList<Weapon> weapons = new ArrayList<Weapon>();
+ArrayList<Weapons> weapon = new ArrayList<Weapons>();
 
 void createWeapons() {
-  Weapons.clear();
+  weapon.clear();
 
   for (int i = 0; i < 10; i++) {
-    weapons.add(new Weapon(random(20, width - 20),
+    weapon.add(new Weapons(random(20, width - 20),
                        random(60, height - 20)));
   }
 }
 
 void displayweapons() {
-  for (Weapon w : weapons) {
+  for (Weapons w : weapon) {
     w.display();
   }
 }
