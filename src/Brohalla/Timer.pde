@@ -1,3 +1,4 @@
+// Ty Burbidge
 // timer example by daniel shifman
 class Timer {
 
