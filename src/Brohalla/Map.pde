@@ -5,6 +5,7 @@ class Map {
 int x,y,w,h;
 color c1;
 PImage bgImage;
+       
 
 //Constructor
 Map() {
