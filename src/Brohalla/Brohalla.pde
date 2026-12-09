@@ -8,6 +8,7 @@ Timer objDist;
 
 void setup() {
   size(1000, 1000);
+  stImage = loadImage("startscreen.png");
   //bgImage = loadImage("Map.png");
   //bgImage.resize(width,height); // we can change to differnt size also
   p1 = new Player();
@@ -34,8 +35,7 @@ void draw() {
   }
 }
 void drawStart() {
-  textSize(50);
-  text("Welcom to Brohalla Press b to start", 30, 400);
+  Image(stImage,x,y,w,h);
 }
 // Ty Burbidge Worked on Score Panel
 void drawPlay() {
