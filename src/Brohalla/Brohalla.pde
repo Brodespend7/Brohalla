@@ -12,11 +12,10 @@ Timer objDist;
 
 void setup() {
   size(1000, 1000);
+  bgImage = loadImage("Map.png");
+  bgImage.resize(width,height); // we can change to differnt size also
   stImage = loadImage("startscreen.png");
-  //bgImage = loadImage("Map.png");
-  //bgImage.resize(width,height); // we can change to differnt size also
-  //stImage = loadImage("Map.png");
-  //stImage.resize(width,height); // we can change to differnt size also
+  stImage.resize(width,height); // we can change to differnt size also
   p1 = new Player();
   p2 = new Player();
   objDist = new Timer(2000);
@@ -41,7 +40,7 @@ void draw() {
   }
 }
 void drawStart() {
-  Image(stImage);
+  image(stImage,x,y,w,h);
 }
 // Ty Burbidge Worked on Score Panel
 void drawPlay() {
