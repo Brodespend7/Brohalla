@@ -71,7 +71,6 @@ void drawPlay() {
 void drawScorePanel() {
 
   text("P1 Score: " + score, 30, 85);
-  text("Level: " + level, 200, 30);
   text("P2 Score: " + score, 920, 85);
 }
 
