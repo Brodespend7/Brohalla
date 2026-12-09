@@ -11,6 +11,18 @@ class Player {
 
   return dist(x1, y1, x2, y2) < r1 + r2;
                   }
+void checkCoins() {
+  for (int i = coins.size() - 1; i >= 0; i--) {
+    Coin c = coins.get(i);
+
+    if (collision(mouseX, mouseY, 0,
+                  c.x, c.y, c.radius)) {
+      coins.remove(i);
+      score += 10;
+      break;
+    }
+  }
+}
   // Constructor
 Player() {
   x = 50;
@@ -38,7 +50,6 @@ x -= 10;
 } else if (dir == 'd' || dir == 'D') {
 x += 10;
 }
-
     }
   
-  void fire() {}
+}
