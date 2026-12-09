@@ -12,7 +12,7 @@ y = 50;
 w = 50;
 h = 50;
 c1 = color(244,55,77);
-stImage = loadImage("startscreen");
+stImage = loadImage("startscreen.png");
 
 }
 //Member Methods
