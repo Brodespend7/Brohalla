@@ -1,53 +1,40 @@
-ArrayList<Item> items;
+
+class Item {
+  float x, y;
+  float radius = 12;
+
+  Item(float x, float y) {
+    this.x = x;
+    this.y = y;
+  }
+
+  void display() {
+    fill(255, 200, 0);
+    ellipse(x, y, radius * 2, radius * 2);
+  }
+
 PImage itemImg;
 int totalItems = 15;
 
-//void setup() {
-  //size(600, 400);
-  
-  // change item.png with the actually image name once it is in the data folder
-  //itemImg = loadImage("item.png"); 
-  
- // items = new ArrayList<Item>();
-  
+ArrayList<Item> items = new ArrayList<Item>();
 
-  //for (int i = 0; i < totalItems; i++) {
-   // items.add(new Item(itemImg));
-  //}
-//}
+void createCoins() {
+  items.clear();
 
-//void draw() {
- // background(30);
-  
-
-  //for (Item currentItem : items) {
-    //currentItem.display();
-  //}
-//}
-
-
-class Item {
-  float x;
-  float y;
-  PImage img;
-  float imgWidth = 40;
-  float imgHeight = 40;
-
-
-  //Item(PImage tempImg) {
-    //img = tempImg;
-    //randomizePosition();
+  for (int i = 0; i < 10; i++) {
+    items.add(new Item(random(20, width - 20),
+                       random(60, height - 20)));
   }
+}
 
+void displayitems() {
+  for (Item i : items) {
+    i.display();
+  }
+}
 
-  //void randomizePosition() {
-    
-   // x = random(0, width - imgWidth);
-    //y = random(0, height - imgHeight);
-  //}
-
- 
  // void display() {
     //image(img, x, y, imgWidth, imgHeight);
   //}
 //}
+}
