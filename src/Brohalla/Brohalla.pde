@@ -1,9 +1,13 @@
 // Ty Burbidge
 Player p1,p2;
 PImage bgImage;
+PImage stImage;
 char screen = 's';  // start, play, game over, win
 int score = 0;
 int playStartedAt;
+int x2 = 300, y2 = 300;
+int x = 100, y = 300;
+int w,h,health;
 Timer objDist;
 
 void setup() {
@@ -37,7 +41,7 @@ void draw() {
   }
 }
 void drawStart() {
-  Image(stImage,x,y,w,h);
+  Image(stImage);
 }
 // Ty Burbidge Worked on Score Panel
 void drawPlay() {
@@ -86,5 +90,14 @@ void keyPressed() {
   } else if (key == 'D' ||key == 'd') {
     p1.move('D');
   }
+  if (keyPressed && (keyCode == RIGHT)) {
+  x2 -= 10;
+  } if (keyPressed && (keyCode == LEFT)) {
+  x2 += 10;
+  } if (keyPressed && (keyCode == DOWN)) {
+  y2 -= 10;
+  } if (keyPressed && (keyCode == UP)) {
+  y2 += 10;
+}
 }
 // TODO: ad a pause/start key
