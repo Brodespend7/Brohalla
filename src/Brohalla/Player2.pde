@@ -5,15 +5,27 @@ class Player2 {
   int w,h,health;
   color c1;
   PImage p2;
+  int x2 = 300, y2 = 300;
   boolean collision(float x1, float y1, float r1,
                   float x2, float y2, float r2) {
 
   return dist(x1, y1, x2, y2) < r1 + r2;
                   }
+void checkitems() {
+  for (int i = items.size() - 1; i >= 0; i--) {
+    items c = itmes.get(i);
+
+    if (collision(mouseX, mouseY, 0,
+                  c.x, c.y, c.radius)) {
+      items.remove(i);
+      break;
+    }
+  }
+}
   // Constructor
 Player() {
-  x = 50;
-  y = 50;
+  x2 = 50;
+  y2 = 50;
   w = 50;
   h = 50;
   health = 100;
@@ -24,21 +36,19 @@ Player() {
   // Member Methods
   
   void display() {
-    image(p1, x, y);
+    image(p2, x2, y2);
   }
   void keyPressed() {
 if (keyPressed && (keyCode == RIGHT)) {
-x -= 10;
+x2 -= 10;
 } if (keyPressed && (keyCode == LEFT)) {
-x += 10;
+x2 += 10;
 } if (keyPressed && (keyCode == DOWN)) {
-y -= 10;
+y2 -= 10;
 } if (keyPressed && (keyCode == UP)) {
-y += 10;
+y2 += 10;
 }
 }
 
 
     }
-  
-  void fire() {}
