@@ -26,8 +26,9 @@ void setup() {
   stImage.resize(width, height);
 
   p1Img = loadImage("playerone.png");
-  p2Img = loadImage("playertwo.png"); // optional second image
+  p2Img = loadImage("playertwo.png");
   // gadgetImg = loadImage("gadget.png"); // uncomment when you have a gadget image
+
   p1 = new Player(100, 300, p1Img, color(244, 55, 77));
   p2 = new Player(800, 300, p2Img, color(55, 150, 244));
 
@@ -85,7 +86,7 @@ void drawPlay() {
   displayGadgets();
   p1.display();
   p2.display();
-  // checkGameState(); // Uncomment once you write this function
+
 
   int elapsed = millis() - playStartedAt;
   int secondsLeft = max(0, ceil((50000 - elapsed) / 1000.0f));
