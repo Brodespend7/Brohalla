@@ -1,55 +1,81 @@
 // Draycen Worthington
-
 class Player {
-  // Member Variable
-  int w,h,health;
+  // Member Variables
+  int x, y;
+  int w, h, health;
+  float radius = 25;
   color c1;
-  PImage p1;
-  int x = 100, y = 300;
-  boolean collision(float x1, float y1, float r1,
-                  float x2, float y2, float r2) {
+  PImage sprite;
 
-  return dist(x1, y1, x2, y2) < r1 + r2;
-                  }
-void checkCoins() {
-  for (int i = coins.size() - 1; i >= 0; i--) {
-    Coin c = coins.get(i);
-
-    if (collision(mouseX, mouseY, 0,
-                  c.x, c.y, c.radius)) {
-      coins.remove(i);
-      score += 10;
-      break;
-    }
-  }
-}
   // Constructor
-Player() {
-  x = 50;
-  y = 50;
-  w = 50;
-  h = 50;
-  health = 100;
-  c1 = color(244,55,77);
-  p1 = loadImage("playerone.png");
-  }  
+  Player(int startX, int startY, PImage img, color fallbackColor) {
+    x = startX;
+    y = startY;
+    w = 50;
+    h = 50;
+    health = 100;
+    sprite = img;
+    c1 = fallbackColor;
+  }
 
   // Member Methods
-  
-  void display() {
-    loadImage("playerone.png");
+  boolean collision(float x1, float y1, float r1,
+                    float x2, float y2, float r2) {
+    return dist(x1, y1, x2, y2) < r1 + r2;
   }
-  void move(char dir) {
 
-if (dir == 'w' || dir == 'W') {
-y -= 10;
-} else if (dir == 's' || dir == 'S') {
-y += 10;
-} else if (dir == 'a' || dir == 'A') {
-x -= 10;
-} else if (dir == 'd' || dir == 'D') {
-x += 10;
-}
+  void checkWeapons(ArrayList<Weapons> weapons, int playerNum) {
+    for (int i = weapons.size() - 1; i >= 0; i--) {
+      Weapons wp = weapons.get(i);
+      if (collision(x + w / 2.0, y + h / 2.0, radius, wp.x, wp.y, wp.radius)) {
+        weapons.remove(i);
+        if (playerNum == 1) {
+          score1 += 10;
+        } else if (playerNum == 2) {
+          score2 += 10;
+        }
+        break;
+      }
     }
-  
+  }
+
+  void checkGadgets(ArrayList<Gadgets> gadgets, int playerNum) {
+    for (int i = gadgets.size() - 1; i >= 0; i--) {
+      Gadgets g = gadgets.get(i);
+      if (collision(x + w / 2.0, y + h / 2.0, radius, g.x + g.w / 2.0, g.y + g.h / 2.0, g.radius)) {
+        gadgets.remove(i);
+        if (playerNum == 1) {
+          score1 += 15;
+        } else if (playerNum == 2) {
+          score2 += 15;
+        }
+        break;
+      }
+    }
+  }
+
+  void display() {
+    if (sprite != null) {
+      image(sprite, x, y, w, h);
+    } else {
+      fill(c1);
+      rect(x, y, w, h);
+    }
+  }
+
+  void move(char dir) {
+    int speed = 10;
+    if (dir == 'w' || dir == 'W') {
+      y -= speed;
+    } else if (dir == 's' || dir == 'S') {
+      y += speed;
+    } else if (dir == 'a' || dir == 'A') {
+      x -= speed;
+    } else if (dir == 'd' || dir == 'D') {
+      x += speed;
+    }
+
+    x = constrain(x, 0, width - w);
+    y = constrain(y, 0, height - h);
+  }
 }
