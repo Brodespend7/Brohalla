@@ -11,8 +11,8 @@ class Player {
   Player(int startX, int startY, PImage img, color fallbackColor) {
     x = startX;
     y = startY;
-    w = 50;
-    h = 50;
+    w = 200;
+    h = 200;
     health = 100;
     sprite = img;
     c1 = fallbackColor;
