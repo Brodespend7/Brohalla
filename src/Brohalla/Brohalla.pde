@@ -1,5 +1,6 @@
 // Ty Burbidge
-Player p1, p2;
+Player p1;
+Player2 p2;
 PImage bgImage;
 PImage stImage;
 PImage wpImg;
@@ -30,7 +31,7 @@ void setup() {
   // gadgetImg = loadImage("gadget.png"); // uncomment when you have a gadget image
 
   p1 = new Player(100, 300, p1Img, color(244, 55, 77));
-  p2 = new Player(800, 300, p2Img, color(55, 150, 244));
+  p2 = new Player2(800, 300, p2Img, color(55, 150, 244));
 
   objDist = new Timer(2000);
   objDist.start();
@@ -64,9 +65,9 @@ void drawPlay() {
   background(200); // Replace with background(bgImage); when ready
 
   p1.checkWeapons(weapon, 1);
-  p2.checkWeapons(weapon, 2);
+  p2.checkWeapons(weapon);
   p1.checkGadgets(gadgetList, 1);
-  p2.checkGadgets(gadgetList, 2);
+  p2.checkGadgets(gadgetList);
 
   if (objDist.isFinished()) {
     if (weapon.size() < totalWeapons) {
@@ -86,7 +87,6 @@ void drawPlay() {
   displayGadgets();
   p1.display();
   p2.display();
-
 
   int elapsed = millis() - playStartedAt;
   int secondsLeft = max(0, ceil((50000 - elapsed) / 1000.0f));
