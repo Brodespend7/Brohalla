@@ -1,27 +1,25 @@
 // Brodden spendlove
-
 class Gadgets {
-// Member Variables
-int  x,y,w,h, Gadgets;
-PImage g1;
+  // Member Variables
+  int x, y, w, h;
+  float radius = 10;
+  PImage sprite;
 
-// Constructor
- Gadgets() {
- x = 20;
- y = 20;
- w = 20;
- h = 20;
- Gadgets = 9;
- // g1 = loadImage("");
+  // Constructor
+  Gadgets(int startX, int startY, PImage img) {
+    x = startX;
+    y = startY;
+    w = 20;
+    h = 20;
+    sprite = img;
+  }
 
+  // Member Methods
+  void display() {
+    if (sprite != null) {
+      image(sprite, x, y, w, h);
+    } else {
+      rect(x, y, w, h);
+    }
+  }
 }
-
-// member methods
-void display() {
- rect(x,y,w,h);
-// image(g1,x,y,w,h);
-// TODO: add image and remove rect
-}
-
-
-} 
