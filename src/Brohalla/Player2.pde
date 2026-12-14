@@ -11,8 +11,8 @@ class Player2 {
   Player2(int startX, int startY, PImage img, color fallbackColor) {
     x2 = startX;
     y2 = startY;
-    w = 50;
-    h = 50;
+    w = 200;
+    h = 200;
     health = 100;
     p2 = img;
     c1 = fallbackColor;
