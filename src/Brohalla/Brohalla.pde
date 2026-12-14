@@ -28,7 +28,7 @@ void setup() {
 
   p1Img = loadImage("playerone.png");
   p2Img = loadImage("playertwo.png");
-  // gadgetImg = loadImage("gadget.png"); // uncomment when you have a gadget image
+ 
 
   p1 = new Player(100, 300, p1Img, color(244, 55, 77));
   p2 = new Player2(800, 300, p2Img, color(55, 150, 244));
