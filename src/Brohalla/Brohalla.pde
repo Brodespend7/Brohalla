@@ -104,3 +104,6 @@ void keyPressed() {
 }
 }
 // TODO: ad a pause/start key
+void distributeWepons(){}
+void displayWepons(){}
+void   checkGameState(){}
