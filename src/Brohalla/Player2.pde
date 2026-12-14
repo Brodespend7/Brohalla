@@ -1,11 +1,11 @@
 // Draycen Worthington
 
-class Player {
+class Player2 {
   // Member Variable
   int w,h,health;
   color c1;
-  PImage p1;
-  int x = 100, y = 300;
+  PImage p2;
+  int x2 = 300, y2 = 300;
   ArrayList<Weapons> Weapons = new ArrayList<Weapons>();
   boolean collision(float x1, float y1, float r1,
                   float x2, float y2, float r2) {
@@ -28,31 +28,30 @@ void checkitems() {
   }
 }
   // Constructor
-Player() {
-  x = 50;
-  y = 50;
+Player2() {
+  x2 = 50;
+  y2 = 50;
   w = 50;
   h = 50;
   health = 100;
   c1 = color(244,55,77);
-  p1 = loadImage("playerone.png");
+  p2 = loadImage("playertwo.png");
   }  
 
   // Member Methods
   
   void display() {
-    loadImage("playerone.png");
+    image(p2, x2, y2);
   }
-  void move(char dir) {
-
-if (dir == 'w' || dir == 'W') {
-y -= 10;
-} else if (dir == 's' || dir == 'S') {
-y += 10;
-} else if (dir == 'a' || dir == 'A') {
-x -= 10;
-} else if (dir == 'd' || dir == 'D') {
-x += 10;
+  void keyPressed() {
+if (keyPressed && (keyCode == RIGHT)) {
+x2 -= 10;
+} if (keyPressed && (keyCode == LEFT)) {
+x2 += 10;
+} if (keyPressed && (keyCode == DOWN)) {
+y2 -= 10;
+} if (keyPressed && (keyCode == UP)) {
+y2 += 10;
+}
 }
     }
-}
