@@ -13,9 +13,9 @@ int score2 = 0;
 int playStartedAt;
 int health;
 
-int totalGadgets = 9;
+int totalGadgets = 2;
 Timer objDist;
-int totalWeapons = 15;
+int totalWeapons = 2;
 ArrayList<Weapons> weapon = new ArrayList<Weapons>();
 ArrayList<Gadgets> gadgetList = new ArrayList<Gadgets>();
 
